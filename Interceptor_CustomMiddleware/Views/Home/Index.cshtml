@@ -1,0 +1,193 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<h2>Data Binding Demo</h2>
+
+<input id="id"
+       placeholder="Id" />
+
+<br />
+<br />
+
+<input id="name"
+       placeholder="Name" />
+
+<br />
+<br />
+
+<input id="city"
+       placeholder="City" />
+
+<br />
+<br />
+
+<button id="formBtn">
+    Form Binding
+</button>
+
+<button id="queryBtn">
+    Query Binding
+</button>
+
+<button id="routeBtn">
+    Route Binding
+</button>
+
+<button id="bodyBtn">
+    Body Binding
+</button>
+
+<hr>
+
+<div id="result"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js">
+</script>
+
+<script>
+
+    function show(res)
+    {
+    setTimeout(function(){
+
+    $("#result").html(
+
+    "<b>ID:</b> "
+    +
+    res.id
+    +
+    "<br>"
+
+    +
+    "<b>Name:</b> "
+
+    +
+    res.name
+
+    +
+
+    "<br>"
+
+    +
+
+    "<b>City:</b> "
+
+    +
+
+    res.city
+
+    );
+
+    },1000);
+
+    }
+
+    // FORM
+    $("#formBtn").click(function(){
+
+    $.post(
+
+    "/Home/SaveForm",
+
+    {
+
+    id:
+    $("#id").val(),
+
+    name:
+    $("#name").val(),
+
+    city:
+    $("#city").val()
+
+    },
+
+    show
+
+    );
+
+    });
+
+    // QUERY
+    $("#queryBtn").click(function(){
+
+    $.get(
+
+    "/Home/SaveQuery",
+
+    {
+
+    id:
+    $("#id").val(),
+
+    name:
+    $("#name").val(),
+
+    city:
+    $("#city").val()
+
+    },
+
+    show
+
+    );
+
+    });
+
+    // ROUTE
+    $("#routeBtn").click(function(){
+
+    $.get(
+
+    `/Home/SaveRoute/${
+    $("#id").val()
+    }/${
+    encodeURIComponent($("#name").val())
+    }/${
+    encodeURIComponent($("#city").val())
+    }`,
+
+    show
+
+    );
+
+    });
+
+    // BODY
+    $("#bodyBtn").click(function(){
+
+    $.ajax({
+
+    url:
+    "/Home/SaveBody",
+
+    type:
+    "POST",
+
+    contentType:
+    "application/json",
+
+    data:
+    JSON.stringify({
+
+    id:
+    $("#id").val(),
+
+    name:
+    $("#name").val(),
+
+    city:
+    $("#city").val()
+
+    }),
+
+    success:
+    show
+
+    });
+
+    });
+
+</script>
+
